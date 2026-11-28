@@ -1,0 +1,812 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>معرض الشامخ للسيارات</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --navy: #09243e;
+    --navy2: #123653;
+    --gold: #d6a747;
+    --gold2: #f4ce78;
+    --white: #ffffff;
+    --text: #172638;
+    --muted: #778392;
+}
+
+body {
+    font-family: Tahoma, Arial, sans-serif;
+    background: #eef1f5;
+    color: var(--text);
+}
+
+/* رأس الموقع */
+
+.hero {
+    min-height: 350px;
+    background:
+        linear-gradient(90deg, rgba(5,25,45,.88), rgba(5,25,45,.25)),
+        url("https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=1800")
+        center/cover;
+    color: white;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 8px solid var(--gold);
+}
+
+.hero-inner {
+    max-width: 1200px;
+    min-height: 350px;
+    margin: auto;
+    padding: 35px 25px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.logo {
+    width: 150px;
+    height: 165px;
+    border: 4px solid var(--gold);
+    border-radius: 48% 48% 40% 40%;
+    background: rgba(5,25,45,.85);
+    color: var(--gold2);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    box-shadow: 0 0 25px #0006;
+    flex-shrink: 0;
+    padding: 10px;
+}
+
+.logo .crown {
+    font-size: 24px;
+    line-height: 1.2;
+}
+
+.logo .car-icon {
+    font-size: 39px;
+    line-height: 1.3;
+}
+
+.logo strong {
+    font-size: 19px;
+}
+
+.logo small {
+    font-size: 9px;
+    direction: ltr;
+    margin-top: 5px;
+}
+
+.hero-text h1 {
+    font-size: clamp(27px, 4vw, 43px);
+    margin-bottom: 15px;
+}
+
+.hero-text p {
+    color: var(--gold2);
+    font-size: 21px;
+    font-weight: bold;
+    line-height: 1.7;
+}
+
+.hero-wave {
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 100%;
+    height: 18px;
+    background: white;
+    clip-path: polygon(0 100%, 0 45%, 25% 100%, 55% 30%, 80% 100%, 100% 30%, 100% 100%);
+}
+
+/* نموذج الطلب */
+
+.main {
+    max-width: 1050px;
+    margin: 35px auto;
+    padding: 0 20px;
+}
+
+.form-card {
+    background: white;
+    border-radius: 28px;
+    box-shadow: 0 15px 45px rgba(10,30,50,.12);
+    padding: 30px 35px;
+}
+
+.form-heading {
+    background: linear-gradient(120deg, var(--navy), var(--navy2));
+    color: white;
+    border-radius: 22px;
+    text-align: center;
+    padding: 22px 15px;
+    margin: -55px auto 35px;
+    max-width: 650px;
+    position: relative;
+    box-shadow: 0 10px 25px #09243e30;
+}
+
+.form-heading h2 {
+    font-size: 27px;
+    margin-bottom: 8px;
+}
+
+.form-heading p {
+    color: #e5eaf0;
+    font-size: 15px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px 35px;
+}
+
+.field label {
+    display: block;
+    font-size: 15px;
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: var(--navy);
+}
+
+.field input,
+.field select,
+.field textarea {
+    width: 100%;
+    padding: 16px;
+    border: 1.5px solid #d5dce5;
+    border-radius: 16px;
+    background: #f8f9fb;
+    font-family: inherit;
+    font-size: 15px;
+    outline: none;
+    transition: .25s;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+    border-color: var(--gold);
+    background: white;
+    box-shadow: 0 0 0 3px #d6a74720;
+}
+
+.field textarea {
+    min-height: 85px;
+    resize: vertical;
+}
+
+.full {
+    grid-column: 1 / -1;
+}
+
+.submit-btn {
+    width: 100%;
+    border: none;
+    border-radius: 16px;
+    padding: 18px;
+    background: linear-gradient(120deg, #dcae50, #a97825);
+    color: white;
+    font-family: inherit;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 25px;
+    box-shadow: 0 7px 16px #b58b3e35;
+    transition: .25s;
+}
+
+.submit-btn:hover {
+    transform: translateY(-3px);
+    filter: brightness(1.05);
+}
+
+/* مميزات المعرض */
+
+.features {
+    max-width: 1050px;
+    margin: 25px auto;
+    padding: 0 20px;
+}
+
+.feature-bar {
+    background: linear-gradient(120deg, var(--navy), #123653);
+    color: white;
+    border-radius: 24px;
+    padding: 22px 10px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    text-align: center;
+    box-shadow: 0 10px 25px #09243e20;
+}
+
+.feature {
+    padding: 8px;
+    border-left: 1px solid var(--gold);
+}
+
+.feature:last-child {
+    border-left: none;
+}
+
+.feature .symbol {
+    color: var(--gold2);
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+.feature strong {
+    font-size: 14px;
+}
+
+/* التواصل والإدارة */
+
+.bottom-info {
+    max-width: 1050px;
+    margin: 25px auto;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    align-items: center;
+    gap: 15px;
+}
+
+.whatsapp {
+    background: linear-gradient(120deg, #f5cf7a, #dcae50);
+    color: #172638;
+    padding: 17px;
+    border-radius: 18px;
+    text-align: center;
+    text-decoration: none;
+    font-size: 19px;
+    font-weight: bold;
+    direction: ltr;
+}
+
+.whatsapp small {
+    display: block;
+    font-size: 12px;
+    direction: rtl;
+    margin-top: 5px;
+}
+
+.contact-title {
+    text-align: center;
+    line-height: 1.9;
+}
+
+.contact-title strong {
+    font-size: 19px;
+}
+
+.contact-title p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.admin-btn {
+    background: var(--navy);
+    color: white;
+    padding: 17px;
+    border: none;
+    border-radius: 18px;
+    font-family: inherit;
+    font-weight: bold;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+/* لوحة الإدارة */
+
+.admin-panel {
+    display: none;
+    max-width: 1050px;
+    margin: 25px auto;
+    padding: 25px;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px #0001;
+}
+
+.admin-panel h2 {
+    color: var(--navy);
+    margin-bottom: 20px;
+}
+
+.order {
+    border: 1px solid #e1e5eb;
+    border-radius: 14px;
+    padding: 15px;
+    margin-bottom: 12px;
+    line-height: 2;
+    overflow-wrap: anywhere;
+}
+
+.order select {
+    padding: 9px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-family: inherit;
+    margin-top: 8px;
+}
+
+.delete-btn {
+    background: #a83232;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 9px 13px;
+    margin: 8px;
+    cursor: pointer;
+}
+
+.close-btn {
+    background: var(--navy);
+    color: white;
+    border: none;
+    border-radius: 9px;
+    padding: 12px 20px;
+    font-family: inherit;
+    cursor: pointer;
+    margin-bottom: 15px;
+}
+
+/* التذييل */
+
+footer {
+    margin-top: 35px;
+    background: var(--navy);
+    color: white;
+    text-align: center;
+    padding: 28px 15px;
+    border-top: 5px solid var(--gold);
+    line-height: 2.2;
+}
+
+footer strong {
+    color: var(--gold2);
+}
+
+/* الجوال */
+
+@media(max-width:700px) {
+    .hero-inner {
+        flex-direction: column;
+        text-align: center;
+        justify-content: center;
+        min-height: 330px;
+    }
+
+    .brand {
+        flex-direction: column;
+    }
+
+    .logo {
+        width: 125px;
+        height: 140px;
+    }
+
+    .hero-text h1 {
+        font-size: 27px;
+    }
+
+    .hero-text p {
+        font-size: 16px;
+    }
+
+    .form-card {
+        padding: 22px 17px;
+    }
+
+    .form-heading {
+        margin-top: -48px;
+    }
+
+    .form-heading h2 {
+        font-size: 21px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .full {
+        grid-column: auto;
+    }
+
+    .feature-bar {
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+    }
+
+    .feature:nth-child(2) {
+        border-left: none;
+    }
+
+    .bottom-info {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-title {
+        order: -1;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- رأس الموقع -->
+<header class="hero">
+
+    <div class="hero-inner">
+
+        <div class="brand">
+
+            <div class="logo">
+                <span class="crown">♛</span>
+                <span class="car-icon">🚘</span>
+                <strong>معرض الشامخ</strong>
+                <small>AL SHAMIKH<br>AUTO SHOWROOM</small>
+            </div>
+
+            <div class="hero-text">
+                <h1>معرض الشامخ للسيارات</h1>
+                <p>قيادة بثقة .. واختيار باحتراف</p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="hero-wave"></div>
+
+</header>
+
+<!-- نموذج الطلب -->
+<main class="main" id="customerSection">
+
+    <section class="form-card">
+
+        <div class="form-heading">
+            <h2>🚘 طلب سيارة جديدة</h2>
+            <p>املأ البيانات وسنتواصل معك في أقرب وقت</p>
+        </div>
+
+        <form id="orderForm">
+
+            <div class="form-grid">
+
+                <div class="field">
+                    <label>👤 الاسم الكامل</label>
+                    <input id="name" type="text"
+                    placeholder="أدخل اسمك الكامل" required>
+                </div>
+
+                <div class="field">
+                    <label>📞 رقم الهاتف</label>
+                    <input id="phone" type="tel"
+                    placeholder="أدخل رقم هاتفك" required>
+                </div>
+
+                <div class="field">
+                    <label>▦ نوع الطلب</label>
+                    <select id="type" required>
+                        <option value="">اختر نوع الطلب</option>
+                        <option>شراء سيارة</option>
+                        <option>استبدال سيارة</option>
+                        <option>بيع سيارة</option>
+                        <option>استفسار عن سيارة</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label>🚙 الشركة المصنعة</label>
+                    <input id="brand" type="text"
+                    placeholder="مثلاً: تويوتا، هيونداي">
+                </div>
+
+                <div class="field">
+                    <label>🚘 موديل السيارة</label>
+                    <input id="model" type="text"
+                    placeholder="مثلاً: كامري، سوناتا">
+                </div>
+
+                <div class="field">
+                    <label>▦ سنة الصنع</label>
+                    <input id="year" type="number"
+                    placeholder="أدخل سنة الصنع">
+                </div>
+
+                <div class="field full">
+                    <label>💰 الميزانية المتاحة</label>
+                    <input id="budget" type="text"
+                    placeholder="أدخل ميزانيتك">
+                </div>
+
+                <div class="field full">
+                    <label>📄 تفاصيل إضافية</label>
+                    <textarea id="details"
+                    placeholder="اكتب أي تفاصيل تريد إضافتها"></textarea>
+                </div>
+
+            </div>
+
+            <button class="submit-btn" type="submit">
+                ➤ إرسال الطلب عبر واتساب
+            </button>
+
+        </form>
+
+    </section>
+
+</main>
+
+<!-- مميزات المعرض -->
+<section class="features">
+
+    <div class="feature-bar">
+
+        <div class="feature">
+            <div class="symbol">🤝</div>
+            <strong>خدمة احترافية</strong>
+        </div>
+
+        <div class="feature">
+            <div class="symbol">🚘</div>
+            <strong>أحدث السيارات</strong>
+        </div>
+
+        <div class="feature">
+            <div class="symbol">🎧</div>
+            <strong>دعم فني متميز</strong>
+        </div>
+
+        <div class="feature">
+            <div class="symbol">🛡️</div>
+            <strong>أمان وموثوقية</strong>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- التواصل والإدارة -->
+<section class="bottom-info">
+
+    <a class="whatsapp"
+       href="https://wa.me/967778223117"
+       target="_blank">
+        ☎ 778223117
+        <small>واتساب المعرض</small>
+    </a>
+
+    <div class="contact-title">
+        <strong>معرض الشامخ للسيارات</strong>
+        <p>نسعد بخدمتكم دائماً</p>
+    </div>
+
+    <button class="admin-btn" onclick="openAdmin()">
+        ⚙ دخول إدارة المعرض
+    </button>
+
+</section>
+
+<!-- لوحة الإدارة -->
+<section class="admin-panel" id="adminPanel">
+
+    <button class="close-btn" onclick="closeAdmin()">
+        العودة للموقع
+    </button>
+
+    <h2>لوحة إدارة الطلبات</h2>
+
+    <p id="count">عدد الطلبات: 0</p>
+
+    <div id="ordersList"></div>
+
+</section>
+
+<!-- التذييل -->
+<footer>
+    <strong>معرض الشامخ للسيارات</strong>
+    <br>
+    AL SHAMIKH AUTO SHOWROOM
+    <br>
+    © 2026 جميع الحقوق محفوظة
+</footer>
+
+<script>
+
+const whatsappNumber = "967778223117";
+const adminPassword = "1234";
+
+function getOrders() {
+    return JSON.parse(localStorage.getItem("shamikOrders") || "[]");
+}
+
+function saveOrders(orders) {
+    localStorage.setItem("shamikOrders", JSON.stringify(orders));
+}
+
+// إرسال الطلب
+document.getElementById("orderForm").addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    const order = {
+        id: Date.now(),
+        name: document.getElementById("name").value.trim(),
+        phone: document.getElementById("phone").value.trim(),
+        type: document.getElementById("type").value,
+        brand: document.getElementById("brand").value.trim(),
+        model: document.getElementById("model").value.trim(),
+        year: document.getElementById("year").value,
+        budget: document.getElementById("budget").value.trim(),
+        details: document.getElementById("details").value.trim(),
+        status: "جديد",
+        date: new Date().toLocaleString("ar")
+    };
+
+    // حفظ الطلب في هذا المتصفح
+    const orders = getOrders();
+    orders.unshift(order);
+    saveOrders(orders);
+
+    // رسالة واتساب
+    const message =
+`🚘 طلب جديد - معرض الشامخ للسيارات
+
+الاسم: ${order.name}
+الهاتف: ${order.phone}
+نوع الطلب: ${order.type}
+الشركة: ${order.brand || "غير محدد"}
+الموديل: ${order.model || "غير محدد"}
+سنة الصنع: ${order.year || "غير محددة"}
+الميزانية: ${order.budget || "غير محددة"}
+التفاصيل: ${order.details || "لا توجد"}
+
+تاريخ الطلب: ${order.date}`;
+
+    const url = "https://wa.me/" + whatsappNumber +
+                "?text=" + encodeURIComponent(message);
+
+    window.open(url, "_blank");
+
+    alert("تم حفظ الطلب. أكمل إرساله عبر واتساب.");
+
+    this.reset();
+});
+
+// دخول الإدارة
+function openAdmin() {
+
+    const password = prompt("أدخل كلمة مرور الإدارة:");
+
+    if (password !== adminPassword) {
+        alert("كلمة المرور غير صحيحة");
+        return;
+    }
+
+    document.getElementById("customerSection").style.display = "none";
+    document.querySelector(".features").style.display = "none";
+    document.querySelector(".bottom-info").style.display = "none";
+
+    document.getElementById("adminPanel").style.display = "block";
+
+    showOrders();
+}
+
+// العودة
+function closeAdmin() {
+
+    document.getElementById("customerSection").style.display = "block";
+    document.querySelector(".features").style.display = "block";
+    document.querySelector(".bottom-info").style.display = "grid";
+
+    document.getElementById("adminPanel").style.display = "none";
+}
+
+// عرض الطلبات
+function showOrders() {
+
+    const orders = getOrders();
+    const list = document.getElementById("ordersList");
+
+    document.getElementById("count").textContent =
+        "عدد الطلبات: " + orders.length;
+
+    list.innerHTML = "";
+
+    if (orders.length === 0) {
+        list.textContent = "لا توجد طلبات حتى الآن.";
+        return;
+    }
+
+    orders.forEach(order => {
+
+        const card = document.createElement("div");
+        card.className = "order";
+
+        const title = document.createElement("strong");
+        title.textContent = order.name;
+
+        const info = document.createElement("p");
+        info.textContent =
+            "الهاتف: " + order.phone +
+            "\nنوع الطلب: " + order.type +
+            "\nالسيارة: " + (order.brand || "-") +
+            " " + (order.model || "-") +
+            "\nالسنة: " + (order.year || "-") +
+            "\nالميزانية: " + (order.budget || "-") +
+            "\nالتفاصيل: " + (order.details || "-") +
+            "\nالتاريخ: " + order.date;
+
+        const status = document.createElement("select");
+
+        ["جديد", "قيد التواصل", "مكتمل", "ملغي"].forEach(value => {
+            const option = document.createElement("option");
+            option.value = value;
+            option.textContent = value;
+            option.selected = order.status === value;
+            status.appendChild(option);
+        });
+
+        status.addEventListener("change", function() {
+            const current = getOrders();
+            const item = current.find(o => o.id === order.id);
+
+            if (item) {
+                item.status = this.value;
+                saveOrders(current);
+            }
+        });
+
+        const del = document.createElement("button");
+        del.className = "delete-btn";
+        del.textContent = "حذف الطلب";
+
+        del.onclick = function() {
+            if (!confirm("هل تريد حذف الطلب؟")) return;
+
+            saveOrders(getOrders().filter(o => o.id !== order.id));
+            showOrders();
+        };
+
+        card.appendChild(title);
+        card.appendChild(info);
+        card.appendChild(document.createElement("br"));
+        card.appendChild(status);
+        card.appendChild(del);
+
+        list.appendChild(card);
+    });
+}
+
+</script>
+
+</body>
+  </html>
+  
